@@ -5,6 +5,7 @@ use axum::{
 };
 use reqwest::header::{CONTENT_DISPOSITION, CONTENT_LENGTH, CONTENT_TYPE};
 use tokio_util::io::ReaderStream;
+use tracing::info;
 use uuid::Uuid;
 
 use crate::{
@@ -144,13 +145,15 @@ pub async fn get_file_collabora_url(
     Path(file_id): Path<Uuid>,
     LoggedInUser { session_token, .. }: LoggedInUser,
 ) -> Result<Response, Error> {
-    let file = sqlx::query_as!(File, "select * from files where id = $1 ", file_id,)
+    let file = sqlx::query_as!(File, "select * from files where id = $1", file_id)
         .fetch_one(&db)
         .await?;
 
     let url = collabora
-        .generate_collabora_url(file_id, &file.extension, &session_token)
+        .generate_collabora_url(&file.extension, &session_token, format!("/files/{file_id}"))
         .await?;
+
+    info!("url: {}", url);
 
     Ok(JsonResponse::ok(
         "File collabora URL fetched successfully",

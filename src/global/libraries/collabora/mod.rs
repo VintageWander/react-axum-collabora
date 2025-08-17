@@ -1,7 +1,5 @@
 use serde::{Deserialize, Serialize};
-use tracing::info;
 use utoipa::ToSchema;
-use uuid::Uuid;
 
 use crate::global::error::Error;
 
@@ -45,9 +43,9 @@ impl Collabora {
 
     pub async fn generate_collabora_url(
         &self,
-        file_id: Uuid,
         file_extension: &str,
         access_token: &str,
+        wopi_endpoint: String,
     ) -> Result<String, Error> {
         let discovery_url = format!("{}/hosting/discovery", self.base_url);
 
@@ -67,9 +65,12 @@ impl Collabora {
             .nth(1)
             .ok_or(Error::InternalServer("No action URL found".to_string()))?;
 
-        info!("action_url: {}", action_url);
+        let action_url = action_url
+            .split("?")
+            .nth(0)
+            .ok_or(Error::InternalServer("No action URL found".to_string()))?;
 
-        let wopi_src = format!("{}/wopi/files/{}", self.backend_url, file_id);
+        let wopi_src = format!("{}/wopi{}", self.backend_url, wopi_endpoint);
         let encoded_wopi_src = urlencoding::encode(&wopi_src);
 
         // Create the full URL
