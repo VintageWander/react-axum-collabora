@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            delete from sessions\n            where user_id = $1\n              and token = $2\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "29b05ea58ea4f19ad68f045b863716ac101f76514ca17b46cbe452fb907f4098"
+}

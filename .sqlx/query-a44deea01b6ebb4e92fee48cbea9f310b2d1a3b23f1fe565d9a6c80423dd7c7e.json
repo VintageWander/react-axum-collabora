@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            insert into sessions\n                (user_id, token, expires_at)\n            values\n                ($1, $2, $3)\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a44deea01b6ebb4e92fee48cbea9f310b2d1a3b23f1fe565d9a6c80423dd7c7e"
+}

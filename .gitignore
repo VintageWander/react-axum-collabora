@@ -1,0 +1,6 @@
+/node_modules
+/certificates
+/target
+/dist
+.env
+.DS_Store
